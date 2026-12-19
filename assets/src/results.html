@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:560px;padding:46px 64px}
+h2{font:700 32px/1.15 Inter,'Noto Sans KR';letter-spacing:-.02em;margin:12px 0 6px}
+p.sub{font:400 16px/1.4 Inter,'Noto Sans KR';color:var(--text-secondary);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:190px 1fr 150px 150px;gap:9px 18px;align-items:center}
+.hd{font:500 12px 'JetBrains Mono','Noto Sans KR';color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em}
+.name{font:600 17px 'JetBrains Mono'}
+.track{height:20px;background:var(--surface-2);border-radius:5px;position:relative}
+.fill{height:100%;border-radius:5px;background:var(--opus)}
+.fill span{position:absolute;left:calc(var(--w) + 8px);top:0;line-height:20px;font:500 13px 'JetBrains Mono';color:var(--text-primary);white-space:nowrap}
+.met{font:500 14px 'JetBrains Mono';color:var(--text-primary)}
+.met small{color:var(--text-secondary);font-size:12px}
+.badge{position:absolute;top:46px;right:64px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.foot2{display:flex;gap:28px;margin-top:22px}
+.foot2 .card{flex:1;padding:16px 20px;font:400 15px/1.45 Inter,'Noto Sans KR';color:var(--text-secondary)}
+.foot2 b{color:var(--text-primary);font:600 22px 'JetBrains Mono';display:block;margin-bottom:2px}
+</style></head><body><div class="frame">
+<span class="badge">MEASURED</span>
+<div class="eyebrow" id="ey"></div>
+<h2 data-ko="프리셋별 렌더 시간과 프레임 타이밍 오차">Render time per preset and how close the frames land</h2>
+<p class="sub" data-ko="1280x720, 3.4초 카드 한 장(102프레임)을 3번 돌린 중앙값이에요. 오른쪽은 24·30·60fps에서 선언한 프레임과 실제 프레임의 차이예요.">1280x720, one 3.4 s card (102 frames), median of 3 passes. Right: declared vs measured frame at 24, 30 and 60 fps.</p>
+<div class="grid" id="g"></div>
+<div class="foot2" id="f"></div>
+<script src="data.js"></script><script src="lang.js"></script>
+<script>
+document.getElementById('ey').textContent = DATA.machine.cpu.replace(/ \d+-Core Processor/, '') + ' · ' + DATA.machine.date;
+const rows = Object.entries(DATA.timing).sort((a, b) => a[1].ms_per_frame - b[1].ms_per_frame), max = Math.max(...rows.map(r => r[1].ms_per_frame));
+let h = `<div class="hd">preset</div><div class="hd">${L('ms per frame','프레임당 ms')}</div><div class="hd">${L('settle, frames','안착, 프레임')}</div><div class="hd">${L('first ink, frames','첫 글자, 프레임')}</div>`;
+for (const [k, r] of rows) {
+  const a = DATA.accuracy.filter(x => x.preset === k), s = a.map(x => x.settle_error_frames), f = a.map(x => x.first_error_frames), w = r.ms_per_frame / max * 78;
+  h += `<div class="name">${k}</div><div class="track"><div class="fill" style="--w:${w}%;width:${w}%"><span>${r.ms_per_frame.toFixed(1)} ms</span></div></div>
+  <div class="met">${Math.min(...s)} … ${Math.max(...s)} <small>${L('early','이르게')}</small></div><div class="met">+${Math.min(...f)} … +${Math.max(...f)} <small>${L('late','늦게')}</small></div>`;
+}
+document.getElementById('g').innerHTML = h;
+const O = DATA.overflow, E = DATA.export, S = DATA.accuracy_summary;
+document.getElementById('f').innerHTML =
+ `<div class="card"><b>${O.fit_off.rest_outside_safe_box} → ${O.fit_on.rest_outside_safe_box} / ${O.fit_on.cases}</b>${L('settled titles outside the safe box, fit off → on (8 texts x 3 frame shapes x 6 presets)','안전 영역 밖으로 나간 안착 제목, 맞춤 끔 → 켬 (글 8개 x 화면 비율 3개 x 프리셋 6개)')}</div>
+  <div class="card"><b>${E.mp4.seconds} s · ${E.gif.seconds} s</b>${L('whole demo, '+E.demo_frames+' frames: MP4 · GIF (1280x720, ffmpeg)','데모 전체 '+E.demo_frames+'프레임: MP4 · GIF (1280x720, ffmpeg)')}</div>
+  <div class="card"><b>${S.settle_never_late ? '0' : '!'} ${L('late','늦음')}</b>${L('the title never settles after the declared frame; ink shows up to '+S.first_ink_max_error_ms+' ms after the declared start (slow ease-in)','선언한 프레임보다 늦게 안착한 적은 없어요. 첫 글자는 선언 시작보다 최대 '+S.first_ink_max_error_ms+' ms 늦게 보여요 (느린 가속)')}</div>`;
+</script></div></body></html>

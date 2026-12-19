@@ -1,0 +1,255 @@
+{
+ "machine": {
+  "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+  "python": "3.12.8",
+  "numpy": "2.4.6",
+  "pillow": "13.0.0",
+  "os": "Windows-11-10.0.26300-SP0",
+  "date": "2026-12-16",
+  "font_kr": "NotoSansKR.ttf",
+  "font_jp": "NotoSansJP.ttf"
+ },
+ "timing": {
+  "slam_in": {
+   "ms_per_frame": 7.71,
+   "frames": 102
+  },
+  "stagger": {
+   "ms_per_frame": 6.48,
+   "frames": 102
+  },
+  "steady_shake": {
+   "ms_per_frame": 8.41,
+   "frames": 102
+  },
+  "ink_wipe": {
+   "ms_per_frame": 17.2,
+   "frames": 102
+  },
+  "tategaki": {
+   "ms_per_frame": 4.26,
+   "frames": 102
+  },
+  "tracking": {
+   "ms_per_frame": 9.83,
+   "frames": 102
+  }
+ },
+ "accuracy": [
+  {
+   "preset": "slam_in",
+   "fps": 24,
+   "declared_first_ink": 3,
+   "measured_first_ink": 3,
+   "declared_settle": 21,
+   "measured_settle": 21,
+   "settle_error_frames": 0,
+   "first_error_frames": 0
+  },
+  {
+   "preset": "slam_in",
+   "fps": 30,
+   "declared_first_ink": 3,
+   "measured_first_ink": 4,
+   "declared_settle": 26,
+   "measured_settle": 26,
+   "settle_error_frames": 0,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "slam_in",
+   "fps": 60,
+   "declared_first_ink": 6,
+   "measured_first_ink": 7,
+   "declared_settle": 52,
+   "measured_settle": 52,
+   "settle_error_frames": 0,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "stagger",
+   "fps": 24,
+   "declared_first_ink": 3,
+   "measured_first_ink": 4,
+   "declared_settle": 34,
+   "measured_settle": 32,
+   "settle_error_frames": -2,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "stagger",
+   "fps": 30,
+   "declared_first_ink": 3,
+   "measured_first_ink": 4,
+   "declared_settle": 42,
+   "measured_settle": 40,
+   "settle_error_frames": -2,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "stagger",
+   "fps": 60,
+   "declared_first_ink": 6,
+   "measured_first_ink": 8,
+   "declared_settle": 83,
+   "measured_settle": 80,
+   "settle_error_frames": -3,
+   "first_error_frames": 2
+  },
+  {
+   "preset": "steady_shake",
+   "fps": 24,
+   "declared_first_ink": 3,
+   "measured_first_ink": 4,
+   "declared_settle": 29,
+   "measured_settle": 28,
+   "settle_error_frames": -1,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "steady_shake",
+   "fps": 30,
+   "declared_first_ink": 3,
+   "measured_first_ink": 4,
+   "declared_settle": 36,
+   "measured_settle": 35,
+   "settle_error_frames": -1,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "steady_shake",
+   "fps": 60,
+   "declared_first_ink": 6,
+   "measured_first_ink": 8,
+   "declared_settle": 71,
+   "measured_settle": 69,
+   "settle_error_frames": -2,
+   "first_error_frames": 2
+  },
+  {
+   "preset": "ink_wipe",
+   "fps": 24,
+   "declared_first_ink": 3,
+   "measured_first_ink": 7,
+   "declared_settle": 30,
+   "measured_settle": 28,
+   "settle_error_frames": -2,
+   "first_error_frames": 4
+  },
+  {
+   "preset": "ink_wipe",
+   "fps": 30,
+   "declared_first_ink": 3,
+   "measured_first_ink": 9,
+   "declared_settle": 37,
+   "measured_settle": 35,
+   "settle_error_frames": -2,
+   "first_error_frames": 6
+  },
+  {
+   "preset": "ink_wipe",
+   "fps": 60,
+   "declared_first_ink": 6,
+   "measured_first_ink": 17,
+   "declared_settle": 74,
+   "measured_settle": 70,
+   "settle_error_frames": -4,
+   "first_error_frames": 11
+  },
+  {
+   "preset": "tategaki",
+   "fps": 24,
+   "declared_first_ink": 3,
+   "measured_first_ink": 3,
+   "declared_settle": 37,
+   "measured_settle": 36,
+   "settle_error_frames": -1,
+   "first_error_frames": 0
+  },
+  {
+   "preset": "tategaki",
+   "fps": 30,
+   "declared_first_ink": 3,
+   "measured_first_ink": 4,
+   "declared_settle": 47,
+   "measured_settle": 45,
+   "settle_error_frames": -2,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "tategaki",
+   "fps": 60,
+   "declared_first_ink": 6,
+   "measured_first_ink": 7,
+   "declared_settle": 93,
+   "measured_settle": 90,
+   "settle_error_frames": -3,
+   "first_error_frames": 1
+  },
+  {
+   "preset": "tracking",
+   "fps": 24,
+   "declared_first_ink": 3,
+   "measured_first_ink": 6,
+   "declared_settle": 43,
+   "measured_settle": 43,
+   "settle_error_frames": 0,
+   "first_error_frames": 3
+  },
+  {
+   "preset": "tracking",
+   "fps": 30,
+   "declared_first_ink": 3,
+   "measured_first_ink": 7,
+   "declared_settle": 54,
+   "measured_settle": 54,
+   "settle_error_frames": 0,
+   "first_error_frames": 4
+  },
+  {
+   "preset": "tracking",
+   "fps": 60,
+   "declared_first_ink": 6,
+   "measured_first_ink": 14,
+   "declared_settle": 107,
+   "measured_settle": 107,
+   "settle_error_frames": 0,
+   "first_error_frames": 8
+  }
+ ],
+ "accuracy_summary": {
+  "rows": 18,
+  "settle_max_abs_error_frames": 4,
+  "settle_mean_abs_error_frames": 1.39,
+  "settle_never_late": true,
+  "first_ink_max_error_frames": 11,
+  "first_ink_max_error_ms": 200
+ },
+ "overflow": {
+  "fit_off": {
+   "cases": 144,
+   "rest_outside_safe_box": 82,
+   "any_frame_outside_canvas": 77
+  },
+  "fit_on": {
+   "cases": 144,
+   "rest_outside_safe_box": 0,
+   "any_frame_outside_canvas": 0
+  }
+ },
+ "export": {
+  "demo_frames": 498,
+  "mp4": {
+   "seconds": 6.9,
+   "kb": 472
+  },
+  "gif": {
+   "seconds": 7.3,
+   "kb": 2145
+  },
+  "png_sequence": {
+   "seconds": 15.7,
+   "files": 498
+  }
+ }
+}

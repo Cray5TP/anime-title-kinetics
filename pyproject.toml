@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "title-kinetics"
+version = "0.1.0"
+description = "Animated title cards (Korean, Japanese, Latin) from a small JSON/YAML spec: slam-in, stagger, steady shake, ink wipe, vertical tategaki reveal. MP4, GIF or PNG sequence. CPU only."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Cray5TP" }]
+keywords = ["kinetic-typography", "title-card", "motion-graphics", "tategaki", "korean", "japanese", "pillow", "mp4"]
+dependencies = ["numpy", "pillow>=10.1"]
+
+[project.optional-dependencies]
+yaml = ["pyyaml"]
+test = ["pytest", "pyyaml"]
+
+[project.scripts]
+title-kinetics = "title_kinetics.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/title_kinetics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

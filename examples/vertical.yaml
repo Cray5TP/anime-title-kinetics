@@ -1,0 +1,10 @@
+# YAML works too (needs: pip install pyyaml)
+size: [720, 1280]
+background: ["#10141b", "#1c2430"]
+cards:
+  - preset: tategaki
+    duration: 3.6
+    accent: "#e8573a"
+    lines:
+      - {text: 星降る町の駅, size: 0.1, weight: 700}
+      - {text: いつかまた会えるまで, size: 0.04, weight: 500}

@@ -1,0 +1,11 @@
+{
+  "size": [1280, 720], "fps": 30, "background": ["#10141b", "#1c2430"],
+  "cards": [
+    {"preset": "slam_in", "duration": 2.6, "lines": [{"text": "夜明けの手紙", "size": 0.2, "weight": 800}, {"text": "A Letter at Dawn", "size": 0.06}]},
+    {"preset": "stagger", "duration": 2.8, "lines": [{"text": "여름의 끝에서", "size": 0.18, "weight": 800}, {"text": "At the End of Summer", "size": 0.06}]},
+    {"preset": "steady_shake", "duration": 2.4, "lines": [{"text": "紅い月の下で", "size": 0.17, "weight": 800}, {"text": "붉은 달 아래에서", "size": 0.06}]},
+    {"preset": "ink_wipe", "duration": 2.6, "lines": [{"text": "墨の約束", "size": 0.22, "weight": 800}, {"text": "Promise in Ink", "size": 0.06}]},
+    {"preset": "tategaki", "duration": 3.4, "lines": [{"text": "星降る町の駅", "size": 0.12, "weight": 700}, {"text": "いつかまた会えるまで", "size": 0.05, "weight": 500}]},
+    {"preset": "tracking", "duration": 2.8, "lines": [{"text": "Slow Light", "size": 0.16, "weight": 300}, {"text": "느린 빛", "size": 0.06}]}
+  ]
+}

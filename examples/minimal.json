@@ -1,0 +1,10 @@
+{
+  "size": [1280, 720],
+  "fps": 30,
+  "background": ["#10141b", "#1c2430"],
+  "cards": [
+    {"preset": "stagger", "duration": 2.8,
+     "lines": [{"text": "여름의 끝에서", "size": 0.18, "weight": 800},
+               {"text": "At the End of Summer", "size": 0.06}]}
+  ]
+}

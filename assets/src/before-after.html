@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1600px;height:520px;padding:30px}
+.cols{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.45fr;gap:30px}
+.lab{font:700 30px Inter,'Noto Sans KR';margin-bottom:12px}
+.lab small{font:500 14px 'JetBrains Mono';color:var(--text-secondary);margin-left:10px}
+img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.cap{font:400 16px/1.5 Inter,'Noto Sans KR';color:var(--text-secondary);margin-top:12px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g div{position:relative}
+.g i{position:absolute;left:8px;top:8px;font:500 12px 'JetBrains Mono';font-style:normal;background:rgba(11,12,14,.8);color:var(--text-primary);padding:3px 7px;border-radius:5px}
+.one{margin-top:-6px}
+</style></head><body><div class="frame"><div class="cols">
+<div><div class="lab" data-ko="적용 전">Before<small>preset: static</small></div><img class="one" src="ba_before.jpg" style="margin-top:0"><div class="cap" data-ko="같은 글자와 같은 글꼴, 움직임만 없어요. 3.4초 내내 이 한 프레임이에요.">Same text, same font, no motion. Every frame of the 3.4 s card is this one.</div></div>
+<div><div class="lab" data-ko="적용 후">After<small>six presets, one frame each, mid-animation</small></div>
+<div class="g" id="g"></div><div class="cap" data-ko="같은 카드에 프리셋만 바꿨어요. 각 프레임은 애니메이션 중간(안착 전)에서 실제로 뽑았어요.">The same card with only the preset changed. Each frame is taken for real, part-way through the animation.</div></div>
+</div></div><script src="lang.js"></script>
+<script>document.getElementById('g').innerHTML = ['slam_in','stagger','steady_shake','ink_wipe','tategaki','tracking'].map((n, k) => `<div><img src="ba_after${k}.jpg"><i>${n}</i></div>`).join('');</script></body></html>

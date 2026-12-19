@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.04 Inter,'Noto Sans KR';letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sonnet),var(--fable));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter,'Noto Sans KR';color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 92px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter,'Noto Sans KR';color:var(--text-primary)}
+.stat .note{font:400 14px/1.5 Inter,'Noto Sans KR';color:var(--text-secondary);margin-top:6px}
+.bars{margin-top:26px;display:grid;gap:10px}
+.bar{height:14px;border-radius:4px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono','Noto Sans KR';color:var(--text-secondary);margin-bottom:5px}
+.row b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">title-kinetics · Pillow + numpy</div>
+  <h1 data-ko="10줄 스펙으로 <em>타이틀 카드</em> 애니메이션.">Animated <em>title cards</em><br>from a 10-line spec.</h1>
+  <p class="sub" data-ko="한글, 일본어, 알파벳을 한 장에. 이름 붙은 프리셋 여섯 개를 MP4·GIF·PNG 시퀀스로 뽑아요. 긴 제목은 자동으로 줄여 화면 밖으로 안 나가요.">Korean, Japanese and Latin on one card. Six named presets out to MP4, GIF or PNG sequence. Long titles shrink to fit instead of running off the frame.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>slam_in</span>
+    <span class="chip"><span class="dot" style="background:var(--fable)"></span>stagger</span>
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>steady_shake</span>
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>ink_wipe</span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>tategaki</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow" id="ey"></div>
+  <div class="big" id="big"></div>
+  <div class="lbl" data-ko="화면 밖으로 나간 제목 (자동 맞춤 켬)">titles that left the frame, with auto-fit on</div>
+  <div class="bars">
+    <div><div class="row"><span data-ko="자동 맞춤 끔: 밖으로 나간 경우">fit off: cases that overflowed</span><b id="v0"></b></div><div class="bar" id="b0" style="background:var(--sonnet)"></div></div>
+    <div><div class="row"><span data-ko="720p 한 프레임 렌더 (중앙값)">render per 720p frame (median)</span><b id="v1"></b></div><div class="bar" id="b1" style="background:var(--haiku)"></div></div>
+  </div>
+  <div class="note"><span data-ko="재현: ">Reproduce: </span><span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span></div>
+</div>
+</div>
+<script src="data.js"></script><script src="lang.js"></script>
+<script>
+const O = DATA.overflow, ms = Object.values(DATA.timing).map(r => r.ms_per_frame).sort((a, b) => a - b), med = (ms[2] + ms[3]) / 2;
+document.getElementById('ey').textContent = '1280x720 · ' + DATA.machine.date;
+document.getElementById('big').textContent = O.fit_on.rest_outside_safe_box + ' / ' + O.fit_on.cases;
+document.getElementById('v0').textContent = (O.fit_off.rest_outside_safe_box) + ' / ' + O.fit_off.cases;
+document.getElementById('b0').style.width = (O.fit_off.rest_outside_safe_box / O.fit_off.cases * 100) + '%';
+document.getElementById('v1').textContent = med.toFixed(0) + ' ms';
+document.getElementById('b1').style.width = Math.max(2, med / 1000 * 100) + '%';
+</script></body></html>
